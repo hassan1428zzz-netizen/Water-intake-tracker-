@@ -1,0 +1,25 @@
+# Get the user's measurements and the number of water entries.
+weight_kg = float(input("Enter your weight (kg): "))
+height_cm = float(input("Enter your height (cm): "))
+num_entries = int(input("How many water entries will you record? "))
+
+# Calculate and display the daily water goal in milliliters.
+daily_goal_ml = (weight_kg * 30) + (height_cm * 2)
+print(f"Your daily water goal is {daily_goal_ml:.0f} mL.")
+
+# Add up the water amounts entered.
+total_water_ml = 0
+i = 0
+
+while i < num_entries:
+    amount_ml = float(input(f"Enter water amount for entry {i + 1} (mL): "))
+    total_water_ml += amount_ml
+    i += 1
+
+# Check whether the total meets the daily goal.
+remaining_ml = daily_goal_ml - total_water_ml
+
+if remaining_ml <= 0:
+    print("Goal achieved! You met or exceeded your daily water goal.")
+else:
+    print(f"You have {remaining_ml:.0f} mL left to reach your daily goal.")
